@@ -49,18 +49,7 @@ export default function Home() {
     values = mode === "Revenue" ? data.sales : data.orders,
     chartTotal = sum(values),
     growth = ((total / data.previous - 1) * 100).toFixed(1);
-  let angle = -Math.PI / 2;
-  const slices = values.map((v, i) => {
-    const start = angle;
-    angle += (v / chartTotal) * Math.PI * 2;
-    const mid = (start + angle) / 2;
-    return {
-      i,
-      path: `M160 160 L${160 + 143 * Math.cos(start)} ${160 + 143 * Math.sin(start)} A143 143 0 ${angle - start > Math.PI ? 1 : 0} 1 ${160 + 143 * Math.cos(angle)} ${160 + 143 * Math.sin(angle)} Z`,
-      x: 160 + 100 * Math.cos(mid),
-      y: 160 + 100 * Math.sin(mid),
-    };
-  });
+  const axisMax = Math.ceil(Math.max(...values) / (mode === "Revenue" ? 10000 : 100)) * (mode === "Revenue" ? 10000 : 100);
   function download() {
     const csv =
       "Category,Revenue (USD),Orders,Revenue share\n" +
@@ -221,83 +210,35 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-              <div className="chart-content">
-                <div className="pie-wrap">
-                  <svg
-                    className="pie"
-                    viewBox="0 0 320 320"
-                    role="group"
-                    aria-label={`Sales by category: ${mode}`}
-                  >
-                    {slices.map((s) => (
-                      <g key={s.i}>
-                        <path
-                          d={s.path}
-                          fill={colors[s.i]}
-                          stroke="white"
-                          strokeWidth="3"
-                          tabIndex={0}
-                          role="button"
-                          aria-label={`${names[s.i]}: ${mode === "Revenue" ? money(values[s.i]) : values[s.i] + " orders"}, ${((values[s.i] / chartTotal) * 100).toFixed(1)}%`}
-                          style={{
-                            opacity:
-                              active === null || active === s.i ? 1 : 0.35,
-                          }}
-                          onMouseEnter={() => setActive(s.i)}
-                          onMouseLeave={() => setActive(null)}
-                          onFocus={() => setActive(s.i)}
-                          onBlur={() => setActive(null)}
-                          onClick={() => setActive(active === s.i ? null : s.i)}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.preventDefault();
-                              setActive(active === s.i ? null : s.i);
-                            }
-                          }}
-                        />
-                        <text
-                          x={s.x}
-                          y={s.y}
-                          textAnchor="middle"
-                          dominantBaseline="middle"
-                          fill={s.i === 0 ? "white" : "#484059"}
-                        >
-                          {Math.round((values[s.i] / chartTotal) * 100)}%
-                        </text>
-                      </g>
-                    ))}
-                  </svg>
-                  <div className="caption" aria-live="polite">
-                    {active === null
-                      ? "Hover over a slice to explore"
-                      : `${names[active]} · ${mode === "Revenue" ? money(values[active]) : values[active] + " orders"}`}
-                  </div>
+              <div className="bar-chart" role="group" aria-label={`Sales by category: ${mode}. Sample data.`}>
+                <div className="bar-summary">
+                  <span>Total {mode.toLowerCase()}</span>
+                  <strong>{mode === "Revenue" ? money(total) : orders.toLocaleString()}</strong>
+                  <small>Sample data · {data.label}</small>
                 </div>
-                <div className="legend">
-                  <div className="eyebrow">TOTAL {mode.toUpperCase()}</div>
-                  <div className="legend-total">
-                    {mode === "Revenue"
-                      ? money(total)
-                      : orders.toLocaleString()}
-                  </div>
-                  {names.map((n, i) => (
-                    <button
-                      className={
-                        active === i ? "legend-item highlighted" : "legend-item"
-                      }
-                      key={n}
-                      onMouseEnter={() => setActive(i)}
-                      onMouseLeave={() => setActive(null)}
-                      onFocus={() => setActive(i)}
-                      onBlur={() => setActive(null)}
-                      onClick={() => setActive(active === i ? null : i)}
-                    >
-                      <span className="dot" style={{ background: colors[i] }} />
-                      <span>{n}</span>
-                      <b>{Math.round((values[i] / chartTotal) * 100)}%</b>
-                    </button>
+                <div className="bar-axis" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((tick) => (
+                    <span key={tick}>{mode === "Revenue" ? money(axisMax * tick / 4) : (axisMax * tick / 4).toLocaleString()}</span>
                   ))}
                 </div>
+                {names.map((name, i) => (
+                  <button
+                    key={name}
+                    className="bar-row"
+                    aria-label={`${name}: ${mode === "Revenue" ? money(values[i]) : values[i] + " orders"}, ${((values[i] / chartTotal) * 100).toFixed(1)}% of total`}
+                    aria-pressed={active === i}
+                    onClick={() => setActive(active === i ? null : i)}
+                  >
+                    <span className="bar-label"><span>{name}</span><strong>{mode === "Revenue" ? money(values[i]) : values[i].toLocaleString()}</strong></span>
+                    <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+                      {[0, 25, 50, 75, 100].map((x) => <line key={x} x1={x} x2={x} y1="0" y2="24" stroke="#e8e2ee" strokeWidth="1" vectorEffect="non-scaling-stroke" />)}
+                      <rect x="0" y="3" width={values[i] / axisMax * 100} height="18" fill={colors[i]} />
+                    </svg>
+                  </button>
+                ))}
+                <p className="bar-detail" aria-live="polite">
+                  {active === null ? "Select a bar to explore its share of the total." : `${names[active]} accounts for ${((values[active] / chartTotal) * 100).toFixed(1)}% of ${mode.toLowerCase()}.`}
+                </p>
               </div>
             </section>
             <aside className="insights card">
