@@ -1,12 +1,28 @@
+
 ---
-name: d3-next-app
-description: Create or update features in the d3-next-app project. Use when working on this project's Next.js application.
+name: implement-feature
+description: Implement new React, Next.js or D3.js features.
 ---
 
-# D3 Next App
+# Implement Feature
 
-Read the project's `AGENTS.md` before making changes. For Next.js work, consult the relevant bundled documentation in `node_modules/next/dist/docs/`.
+1. Read AGENTS.md.
+2. Understand the requested feature.
+3. Inspect existing components and architecture.
+4. Create an implementation plan.
+5. Implement reusable React components.
+6. Use TypeScript types.
+7. Follow existing D3.js patterns.
+8. Make the UI responsive and accessible.
+9. Add or update relevant tests.
+10. Run lint, typecheck and relevant tests.
 
-Follow the existing application structure and styling conventions. Check `package.json` for available dependencies and scripts before introducing new tools.
+## Git
+- Check git status before starting.
+- Stage only files related to the feature.
+- Commit after successful verification.
+- Commit message: Feature
+- Do not push.
 
-Run the relevant project checks for the changes made, and report any checks that could not be completed.
+## Report
+Summarise the feature, tests and commit hash.
