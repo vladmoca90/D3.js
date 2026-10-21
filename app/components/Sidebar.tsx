@@ -1,3 +1,4 @@
+import Link from "next/link";
 type Props = {
   onExport: () => void;
 };
@@ -23,6 +24,7 @@ export default function Sidebar({ onExport }: Props) {
         <a href="#breakdown">
           <span>◔</span>Sales breakdown
         </a>
+        <Link href="/population"><span>▥</span>U.S. population</Link>
         <button onClick={onExport}>
           <span>↓</span>Export report
         </button>
