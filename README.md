@@ -34,3 +34,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Population explorer
+
+Visit `/population` for U.S. Census population growth from 1950–2020. The feature lives entirely in `app/population/`:
+
+- `page.tsx`: page, summary figures, and metadata
+- `PopulationChart.tsx`: interactive bars and exact-count table
+- `population.ts`: Census data and derived decade changes
+- `population.module.css`: styles scoped to this page
+
+It shares this project's Next.js dependencies and commands. The growth view uses 1950 as its baseline and shows seven intervals; the total view shows all eight census years.
