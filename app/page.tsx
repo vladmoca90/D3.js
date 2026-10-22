@@ -7,15 +7,19 @@ import SalesMetrics from "./components/SalesMetrics";
 import SalesBarChart from "./components/SalesBarChart";
 import SalesInsights from "./components/SalesInsights";
 import CategoryBreakdown from "./components/CategoryBreakdown";
+
 export default function Home() {
+
   const [period, setPeriod] = useState(0),
     [mode, setMode] = useState("Revenue"),
     [active, setActive] = useState<number | null>(null),
     [notice, setNotice] = useState("");
+
   const data = sets[period],
     total = sum(data.sales),
     orders = sum(data.orders),
     growth = ((total / data.previous - 1) * 100).toFixed(1);
+
   function changePeriod(nextPeriod: number) {
     setPeriod(nextPeriod);
     setActive(null);
@@ -31,16 +35,21 @@ export default function Home() {
             `${n},${data.sales[i]},${data.orders[i]},${((data.sales[i] / total) * 100).toFixed(1)}%`,
         )
         .join("\n");
+
     const url = URL.createObjectURL(
       new Blob([csv], { type: "text/csv;charset=utf-8;" }),
     );
+
     const a = document.createElement("a");
+
     a.href = url;
     a.download = `sales-${data.label.toLowerCase().replaceAll(" ", "-")}.csv`;
     a.click();
+    
     URL.revokeObjectURL(url);
     setNotice("Report downloaded");
   }
+  
   return (
     <div className="shell">
       <Sidebar onExport={download} />
@@ -66,10 +75,20 @@ export default function Home() {
               <span>↓</span> Export report
             </button>
           </div>
-          <SalesFilters period={period} date={data.date} onPeriodChange={changePeriod} />
+          <SalesFilters
+            period={period}
+            date={data.date}
+            onPeriodChange={changePeriod}
+          />
           <SalesMetrics total={total} orders={orders} growth={growth} />
           <div className="charts">
-            <SalesBarChart data={data} mode={mode} setMode={setMode} active={active} setActive={setActive} />
+            <SalesBarChart
+              data={data}
+              mode={mode}
+              setMode={setMode}
+              active={active}
+              setActive={setActive}
+            />
             <SalesInsights data={data} total={total} />
           </div>
           <CategoryBreakdown data={data} total={total} orders={orders} />
