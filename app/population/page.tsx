@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "U.S. Census population growth from 1950 to 2020.",
 };
 import PopulationChart from "./PopulationChart";
-import { population, millions, sourceUrl } from "./population";
+import { population, millions, sourceUrl } from "./data/population";
 
 export default function Home() {
   const first = population[0].people;

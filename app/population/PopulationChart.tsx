@@ -1,7 +1,7 @@
 "use client";
 import styles from "./population.module.css";
 import { useState } from "react";
-import { population, decades, millions, exact } from "./population";
+import { population, decades, millions, exact } from "./data/population";
 
 export default function PopulationChart() {
   const [mode, setMode] = useState<"growth" | "total">("growth");
