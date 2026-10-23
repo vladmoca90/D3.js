@@ -22,6 +22,15 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Learn More
 
+## Component tests
+
+Run `npm test` to run both chart tests, or `npm run test:watch` during development.
+Tests use React Testing Library with Vitest and jsdom:
+
+- `app/population/Tests/PopulationChart.test.tsx`: bar selection and switching measures.
+- `app/south-africa-ethnic-composition/Tests/PopulationPieChart.test.tsx`: legend selection and keyboard controls.
+
+
 To learn more about Next.js, take a look at the following resources:
 
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
