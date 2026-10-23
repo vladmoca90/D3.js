@@ -17,7 +17,7 @@
         font-weight: 700;
     }
     table {
-        font-size: 0.8125rem;
+        font-size: 13px;
     }
     th,
     td {
@@ -26,12 +26,12 @@
         font-size: inherit;
     }
     h1 {
-        font-size: clamp(3rem, 7.7vw, 6.75rem);
+        font-size: clamp(48px, 7.7vw, 108px);
         line-height: 1.04;
         letter-spacing: -4px;
     }
     header p {
-        font-size: clamp(1.1875rem, 2.4vw, 2rem);
+        font-size: clamp(19px, 2.4vw, 32px);
     }
     .stats div {
         border-left: 1px solid #cdd3d3;
@@ -41,22 +41,22 @@
     }
     .stats strong {
         color: var(--teal);
-        font-size: clamp(2.25rem, 5.8vw, 4.75rem);
+        font-size: clamp(36px, 5.8vw, 76px);
         letter-spacing: -2px;
     }
     .stats span {
-        font-size: clamp(0.9375rem, 1.7vw, 1.375rem);
+        font-size: clamp(15px, 1.7vw, 22px);
     }
     .chart-card {
         background: white;
         border: 1px solid var(--line);
     }
     h2 {
-        font-size: clamp(1.5rem, 3vw, 2.375rem);
+        font-size: clamp(24px, 3vw, 38px);
         letter-spacing: -1px;
     }
     .chart-header p {
-        font-size: 1.125rem;
+        font-size: 18px;
         color: var(--muted);
     }
     button {
@@ -66,7 +66,7 @@
         background: white;
         border: 1px solid #bdc8ca;
         color: var(--ink);
-        font-size: 1rem;
+        font-size: 16px;
     }
     .toggle button[aria-pressed="true"] {
         background: var(--teal);
@@ -80,7 +80,7 @@
         outline-offset: 5px;
     }
     .axis {
-        font-size: 0.875rem;
+        font-size: 14px;
     }
     .bars {
         border-bottom: 1px solid #73818c;
@@ -103,21 +103,21 @@
     }
     .value {
         font-weight: bold;
-        font-size: 1.125rem;
+        font-size: 18px;
     }
     .year {
-        font-size: 0.875rem;
+        font-size: 14px;
     }
     .detail {
         font-family: inherit;
-        font-size: 0.8125rem;
+        font-size: 13px;
         color: var(--muted);
         line-height: 1.6;
     }
     details {
         border-top: 1px solid var(--line);
         font-family: inherit;
-        font-size: 0.8125rem;
+        font-size: 13px;
     }
     caption {
         color: var(--muted);
@@ -128,7 +128,7 @@
     }
     footer {
         color: var(--muted);
-        font-size: 0.8125rem;
+        font-size: 13px;
         line-height: 1.6;
     }
     a {
@@ -144,16 +144,16 @@
             border: 0;
         }
         .stats strong {
-            font-size: 2.375rem;
+            font-size: 38px;
         }
         .stats span {
-            font-size: 0.875rem;
+            font-size: 14px;
         }
         .chart-header p {
-            font-size: 1rem;
+            font-size: 16px;
         }
         .toggle button {
-            font-size: 0.875rem;
+            font-size: 14px;
         }
     }
 }
