@@ -9,7 +9,7 @@
 }
 
 .page h1 {
-  font-size: clamp(32px, 4.5vw, 56px);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -1.5px;
@@ -17,7 +17,7 @@
 
 .intro {
   color: #536570;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .summary div {
@@ -29,12 +29,12 @@
 }
 
 .summary strong {
-  font-size: 40px;
+  font-size: 2.5rem;
   color: #087f80;
 }
 
 .summary span {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: #536570;
   line-height: 1.6;
 }
@@ -45,13 +45,13 @@
 }
 
 .page h2 {
-  font-size: 24px;
+  font-size: 1.5rem;
   color: #102842;
   font-weight: 600;
 }
 
 .subtitle {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #536570;
 }
 
@@ -77,20 +77,20 @@
 }
 
 .groupName {
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .groupName small {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: #536570;
 }
 
 .legendRow strong {
-  font-size: 24px;
+  font-size: 1.5rem;
 }
 
 .detail, .note, .context p {
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.8;
   color: #536570;
 }
@@ -100,23 +100,23 @@
 }
 
 .context h2 {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .footer {
   border-top: 1px solid #dce2e2;
   color: #536570;
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.7;
 }
 
 @media (max-width: 700px) {
 
   .summary strong {
-    font-size: 27px;
+    font-size: 1.6875rem;
   }
 
   .summary span {
-    font-size: 10px;
+    font-size: 0.625rem;
   }
 }
