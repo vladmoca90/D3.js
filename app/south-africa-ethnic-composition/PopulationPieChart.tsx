@@ -1,19 +1,12 @@
 "use client";
-
 import { useState } from "react";
-
 import { populationGroups, totalPopulation } from "./data/population";
 import styles from "./south-africa.module.css";
 
 const slices = populationGroups.map((group, index) => {
-  const before = populationGroups
-    .slice(0, index)
-    .reduce((sum, item) => sum + item.people, 0);
-
+  const before = populationGroups.slice(0, index).reduce((sum, item) => sum + item.people, 0);
   const start = (before / totalPopulation) * Math.PI * 2 - Math.PI / 2;
-
   const angle = (group.people / totalPopulation) * Math.PI * 2;
-
   const end = start + angle;
 
   return {
@@ -24,9 +17,7 @@ const slices = populationGroups.map((group, index) => {
 
 export default function PopulationPieChart() {
   const [selected, setSelected] = useState<string | null>(null);
-
   const active = populationGroups.find((group) => group.id === selected);
-
   const select = (id: string) =>
     setSelected((current) => (current === id ? null : id));
 

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-
 import PopulationPieChart from "./PopulationPieChart";
 import { source, totalPopulation } from "./data/population";
 import styles from "./south-africa.module.css";
