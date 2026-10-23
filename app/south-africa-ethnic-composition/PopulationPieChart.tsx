@@ -31,16 +31,16 @@ export default function PopulationPieChart() {
     setSelected((current) => (current === id ? null : id));
 
   return (
-    <section className={styles.card} aria-labelledby="composition-title">
-      <h2 id="composition-title">Population composition</h2>
+    <section className={`${styles.card} rounded-[18px] p-[30px] max-[700px]:px-[18px] max-[700px]:py-[22px]`} aria-labelledby="composition-title">
+      <h2 className="mt-0! mb-2.5!" id="composition-title">Population composition</h2>
 
-      <p className={styles.subtitle}>
+      <p className={`${styles.subtitle} m-0`}>
         Share of South Africa’s estimated resident population
       </p>
 
-      <div className={styles.chartLayout}>
+      <div className="my-7 grid grid-cols-2 items-center gap-11 max-[700px]:grid-cols-1 max-[700px]:gap-[18px]">
         <svg
-          className={styles.pie}
+          className={`${styles.pie} m-auto w-full max-w-[380px] overflow-visible max-[700px]:max-w-[300px] [&_path]:cursor-pointer`}
           viewBox="0 0 360 360"
           role="group"
           aria-label="South Africa population groups, 2026"
@@ -70,20 +70,20 @@ export default function PopulationPieChart() {
           ))}
         </svg>
 
-        <div className={styles.legend}>
+        <div >
           {populationGroups.map((group) => (
             <button
               key={group.id}
               aria-pressed={selected === group.id}
               onClick={() => select(group.id)}
-              className={styles.legendRow}
+              className={`${styles.legendRow} flex w-full items-center gap-3.5 rounded-md px-3 py-[17px] text-left`}
             >
               <span
-                className={styles.swatch}
+                className="size-3 shrink-0 rounded-[3px]"
                 style={{ background: group.color }}
               />
 
-              <span className={styles.groupName}>
+              <span className={`${styles.groupName} flex-1 [&_small]:mt-1.5 [&_small]:block`}>
                 {group.label}
                 <small>{group.people.toLocaleString("en-ZA")} people</small>
               </span>
@@ -92,7 +92,7 @@ export default function PopulationPieChart() {
             </button>
           ))}
 
-          <p className={styles.detail} aria-live="polite">
+          <p className={`${styles.detail} mx-3 mt-[18px] mb-0 min-h-12`} aria-live="polite">
             {active
               ? `${active.label}: ${active.percentage.toFixed(1)}% of the population, an estimated ${active.people.toLocaleString("en-ZA")} people.`
               : "Select a slice or a category to explore its share."}
@@ -100,7 +100,7 @@ export default function PopulationPieChart() {
         </div>
       </div>
 
-      <p className={styles.note}>
+      <p className={`${styles.note} m-0 pt-[18px]`}>
         Percentages are reproduced as published and total 99.9% due to rounding.
         Slice sizes use the underlying population counts.
       </p>
