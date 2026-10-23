@@ -20,8 +20,6 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
-
 ## Component tests
 
 Run `npm test` to run both chart tests, or `npm run test:watch` during development.
@@ -30,6 +28,7 @@ Tests use React Testing Library with Vitest and jsdom:
 - `app/population/Tests/PopulationChart.test.tsx`: bar selection and switching measures.
 - `app/south-africa-ethnic-composition/Tests/PopulationPieChart.test.tsx`: legend selection and keyboard controls.
 
+## Learn More
 
 To learn more about Next.js, take a look at the following resources:
 
