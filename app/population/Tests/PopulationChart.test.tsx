@@ -32,3 +32,16 @@ test("selects a decade and resets selection when switching to census totals", as
 
   expect(screen.getByText("2020: 331,449,281 residents.")).toBeInTheDocument();
 });
+
+/*
+ * Step by step:
+ * 1. Set up simulated user interactions and render the population chart.
+ * 2. Find the chart by its accessible name and check that it has seven decade bars.
+ * 3. Click the 1950–1960 bar.
+ * 4. Check that the bar is selected and the details show 27,997,377 people added
+ *    with an 18.5% increase.
+ * 5. Click "Total population" to switch to census totals.
+ * 6. Check that the heading changes and eight census-year bars are displayed.
+ * 7. Check that the previous selection is cleared and the selection prompt returns.
+ * 8. Click the 2020 bar and check that the details show 331,449,281 residents.
+ */
