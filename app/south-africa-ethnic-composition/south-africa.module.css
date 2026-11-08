@@ -40,7 +40,7 @@
 }
 
 .card {
-  background: white;
+  background: #ffffff;
   border: 1px solid #dce2e2;
 }
 
@@ -64,7 +64,7 @@
 .legendRow {
   border: 0;
   border-bottom: 1px solid #e4e9e9;
-  background: white;
+  background: #ffffff;
   color: #102842;
 }
 

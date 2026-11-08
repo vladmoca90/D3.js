@@ -48,7 +48,7 @@
         font-size: clamp(15px, 1.7vw, 22px);
     }
     .chart-card {
-        background: white;
+        background: #ffffff;
         border: 1px solid var(--line);
     }
     h2 {
@@ -63,14 +63,14 @@
         font: inherit;
     }
     .toggle button {
-        background: white;
+        background: #ffffff;
         border: 1px solid #bdc8ca;
         color: var(--ink);
         font-size: 16px;
     }
     .toggle button[aria-pressed="true"] {
         background: var(--teal);
-        color: white;
+        color: #ffffff;
         border-color: var(--teal);
     }
     button:focus-visible,
