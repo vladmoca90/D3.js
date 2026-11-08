@@ -9,7 +9,6 @@ import SalesInsights from "./components/SalesInsights";
 import CategoryBreakdown from "./components/CategoryBreakdown";
 
 export default function Home() {
-
   const [period, setPeriod] = useState(0),
     [mode, setMode] = useState("Revenue"),
     [active, setActive] = useState<number | null>(null),
@@ -45,11 +44,11 @@ export default function Home() {
     a.href = url;
     a.download = `sales-${data.label.toLowerCase().replaceAll(" ", "-")}.csv`;
     a.click();
-    
+
     URL.revokeObjectURL(url);
     setNotice("Report downloaded");
   }
-  
+
   return (
     <div className="shell">
       <Sidebar onExport={download} />
