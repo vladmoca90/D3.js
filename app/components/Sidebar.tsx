@@ -25,6 +25,7 @@ export default function Sidebar({ onExport }: Props) {
           <span>◔</span>Sales breakdown
         </a>
         <Link href="/population"><span>▥</span>U.S. population</Link>
+        <Link href="/content-views"><span>↗</span>Content views</Link>
         <Link href="/south-africa-ethnic-composition"><span>◕</span>South Africa</Link>
         <button onClick={onExport}>
           <span>↓</span>Export report
