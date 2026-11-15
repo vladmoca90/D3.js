@@ -35,6 +35,7 @@ export default function ContentViews() {
     a.click();
     URL.revokeObjectURL(url);
     setNotice("Your CSV report has been downloaded.");
+  }
   
   return (
     <div className={`${s.page} [&_i]:rounded-full`}>
