@@ -3,7 +3,7 @@ import { useState } from "react";
 import { populationGroups, totalPopulation } from "./data/population";
 import styles from "./south-africa.module.css";
 
-const slices = populationGroups.map((group, index) => {
+const ethnicSlices = populationGroups.map((group, index) => {
   const before = populationGroups.slice(0, index).reduce((sum, item) => sum + item.people, 0);
   const start = (before / totalPopulation) * Math.PI * 2 - Math.PI / 2;
   const angle = (group.people / totalPopulation) * Math.PI * 2;
@@ -36,7 +36,7 @@ export default function PopulationPieChart() {
           role="group"
           aria-label="South Africa population groups, 2026"
         >
-          {slices.map((group) => (
+          {ethnicSlices.map((group) => (
             <path
               key={group.id}
               d={group.path}
