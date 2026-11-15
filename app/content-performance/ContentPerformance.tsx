@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { views, number, dateLabel } from "./data";
-import s from "./content.module.css";
+import { views, number, dateLabel } from "./content-performance-data";
+import s from "./content-performance.module.css";
 
-export default function ContentViews() {
+export default function ContentPerformance() {
   const [days, setDays] = useState(30);
   const [visible, setVisible] = useState({ articles: true, videos: true });
   const [active, setActive] = useState<number | null>(null);
@@ -31,7 +31,7 @@ export default function ContentViews() {
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = `content-views-${days}-days.csv`;
+    a.download = `content-performance-${days}-days.csv`;
     a.click();
     URL.revokeObjectURL(url);
     setNotice("Your CSV report has been downloaded.");
@@ -299,7 +299,7 @@ export default function ContentViews() {
           </summary>
           <div>
             <table>
-              <caption>Daily content views — sample data</caption>
+              <caption>Daily content performance — sample data</caption>
               <thead>
                 <tr>
                   <th>Date</th>

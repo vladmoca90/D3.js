@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import ContentViews from "./ContentViews";
+import ContentPerformance from "./ContentPerformance";
 
 export const metadata: Metadata = {
-  title: "Aperture — Content views",
+  title: "Aperture — Content performance",
   description: "Compare article and video views over time with interactive daily analytics.",
 };
 
-export default function Page() { return <ContentViews />; }
+export default function Page() { return <ContentPerformance />; }
