@@ -7,7 +7,9 @@ export const views = Array.from({ length: 90 }, (_, i) => ({
     1300 + i * 24 + Math.sin(i * 0.78 + 1) * 490 + Math.cos(i * 0.38) * 280,
   ),
 }));
+
 export const number = (n: number) => n.toLocaleString("en-GB");
+
 export const dateLabel = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
     day: "numeric",
