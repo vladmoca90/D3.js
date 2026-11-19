@@ -10,7 +10,14 @@ type ViewsChartProps = {
   onActiveChange: (index: number | null) => void;
 };
 
-export default function ViewsChart({ data, days, visible, active, onToggleSeries, onActiveChange }: ViewsChartProps) {
+export default function ViewsChart({
+  data,
+  days,
+  visible,
+  active,
+  onToggleSeries,
+  onActiveChange,
+}: ViewsChartProps) {
   const max =
     Math.ceil(
       Math.max(...data.map((d) => Math.max(d.articles, d.videos))) / 2000,

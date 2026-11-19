@@ -7,7 +7,11 @@ type PerformanceMetricsProps = {
   days: number;
 };
 
-export default function PerformanceMetrics({ articles, videos, days }: PerformanceMetricsProps) {
+export default function PerformanceMetrics({
+  articles,
+  videos,
+  days,
+}: PerformanceMetricsProps) {
   return (
     <section
       className={`${s.metrics} max-[761px]:grid-cols-2! max-[761px]:gap-[25px_0]! max-[761px]:p-[22px_0]! max-[761px]:[&>div]:p-[0_20px]! max-[761px]:[&>div:nth-child(2)]:border-0! max-[761px]:[--metrics-font-size:27px] border rounded-[12px] [&>div]:border-r [&>div:last-child]:border-0`}

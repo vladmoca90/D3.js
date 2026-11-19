@@ -16,7 +16,7 @@ export default function ContentPerformance() {
   const data = views.slice(-days);
   const articles = data.reduce((a, d) => a + d.articles, 0);
   const videos = data.reduce((a, d) => a + d.videos, 0);
-  
+
   function download() {
     const csv =
       "Date,Article views,Video views\n" +
@@ -31,7 +31,7 @@ export default function ContentPerformance() {
     URL.revokeObjectURL(url);
     setNotice("Your CSV report has been downloaded.");
   }
-  
+
   return (
     <div className={`${s.page} [&_i]:rounded-full`}>
       <div

@@ -8,7 +8,12 @@ type DateRangeFilterProps = {
   onDaysChange: (days: number) => void;
 };
 
-export default function DateRangeFilter({ days, startDate, endDate, onDaysChange }: DateRangeFilterProps) {
+export default function DateRangeFilter({
+  days,
+  startDate,
+  endDate,
+  onDaysChange,
+}: DateRangeFilterProps) {
   return (
     <div
       className={`${s.filters} max-[761px]:items-start! max-[761px]:flex-col!`}
