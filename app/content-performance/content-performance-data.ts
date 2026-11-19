@@ -1,4 +1,10 @@
-export const views = Array.from({ length: 90 }, (_, i) => ({
+export type ContentView = {
+  date: string;
+  articles: number;
+  videos: number;
+};
+
+export const views: ContentView[] = Array.from({ length: 90 }, (_, i) => ({
   date: new Date(Date.UTC(2026, 7, 3 + i)).toISOString().slice(0, 10),
   articles: Math.round(
     2100 + i * 32 + Math.sin(i * 0.78) * 650 + Math.cos(i * 0.29) * 350,
