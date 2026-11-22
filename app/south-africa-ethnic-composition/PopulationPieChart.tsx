@@ -15,7 +15,7 @@ const ethnicSlices = populationGroups.map((group, index) => {
   };
 });
 
-export default function PopulationPieChart() {
+export default function SouthAfricaPopulationPieChart() {
   const [selected, setSelected] = useState<string | null>(null);
   const active = populationGroups.find((group) => group.id === selected);
   const select = (id: string) =>

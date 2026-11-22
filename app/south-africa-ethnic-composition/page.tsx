@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PopulationPieChart from "./PopulationPieChart";
+import SouthAfricaPopulationPieChart from "./PopulationPieChart";
 import { source, totalPopulation } from "./data/population";
 import styles from "./south-africa.module.css";
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "South Africa's population-group shares from Statistics South Africa's 2026 mid-year estimates.",
 };
 
-export default function SouthAfricaPage() {
+export default function SouthAfricaPopulationPage() {
   return (
     <div className={`${styles.page} min-h-screen`}>
       <main className="mx-auto! max-w-[1200px]! px-8! py-10! max-[700px]:px-[18px]! max-[700px]:py-7!">
@@ -41,7 +41,7 @@ export default function SouthAfricaPage() {
           </div>
         </div>
 
-        <PopulationPieChart />
+        <SouthAfricaPopulationPieChart />
 
         <section className={`${styles.context} max-w-[900px] pt-7 pb-3.5`}>
           <h2 className="mt-0! mb-2.5!">About these categories</h2>

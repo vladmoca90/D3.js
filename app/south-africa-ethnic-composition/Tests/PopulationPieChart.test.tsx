@@ -1,12 +1,12 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
-import PopulationPieChart from "../PopulationPieChart";
+import SouthAfricaPopulationPieChart from "../PopulationPieChart";
 
 test("synchronizes legend and slice selection with mouse and keyboard controls", async () => {
   const user = userEvent.setup();
 
-  render(<PopulationPieChart />);
+  render(<SouthAfricaPopulationPieChart />);
 
   const chart = screen.getByRole("group", { name: "South Africa population groups, 2026" });
   const slice = within(chart).getByRole("button", { name: /^Indian\/Asian:/ });
