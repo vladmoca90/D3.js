@@ -1,6 +1,7 @@
 import type { PopulationEntry, DecadeGrowth } from "./population-types";
 
-export const sourceUrl: string = "https://www.census.gov/data/tables/time-series/dec/popchange-data-text.html";
+export const sourceUrl: string =
+  "https://www.census.gov/data/tables/time-series/dec/popchange-data-text.html";
 
 export const population: PopulationEntry[] = [
   { year: 1950, people: 151325798 },
@@ -19,5 +20,6 @@ export const decades: DecadeGrowth[] = population.slice(1).map((entry, i) => ({
   percent: (entry.people / population[i].people - 1) * 100,
 }));
 
-export const millions = (value: number): string => `${(value / 1000000).toFixed(1)}M`;
+export const millions = (value: number): string =>
+  `${(value / 1000000).toFixed(1)}M`;
 export const exact = (value: number): string => value.toLocaleString("en-US");
